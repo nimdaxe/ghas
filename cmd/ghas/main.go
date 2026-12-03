@@ -16,18 +16,18 @@ func main() {
 
 func run(args []string) int {
 	if len(args) == 1 && (args[0] == "--help" || args[0] == "-h") {
-		fmt.Println("gh-as", version)
-		fmt.Println("Usage: gh-as <github-login> <gh-command> [arguments]")
+		fmt.Println("ghas", version)
+		fmt.Println("Usage: ghas <github-login> <gh-command> [arguments]")
 		return 0
 	}
 	if len(args) < 2 || strings.TrimSpace(args[0]) == "" {
-		fmt.Fprintln(os.Stderr, "Usage: gh-as <github-login> <gh-command> [arguments]")
+		fmt.Fprintln(os.Stderr, "Usage: ghas <github-login> <gh-command> [arguments]")
 		return 2
 	}
 
 	gh, err := exec.LookPath("gh")
 	if err != nil {
-		fmt.Fprintln(os.Stderr, "gh-as: GitHub CLI (gh) was not found on PATH.")
+		fmt.Fprintln(os.Stderr, "ghas: GitHub CLI (gh) was not found on PATH.")
 		return 1
 	}
 
@@ -37,7 +37,7 @@ func run(args []string) int {
 	output, err := auth.Output()
 	token := strings.TrimSpace(string(output))
 	if err != nil || token == "" {
-		fmt.Fprintf(os.Stderr, "gh-as: could not retrieve the GitHub token for %q.\n", login)
+		fmt.Fprintf(os.Stderr, "ghas: could not retrieve the GitHub token for %q.\n", login)
 		return 1
 	}
 
@@ -51,7 +51,7 @@ func run(args []string) int {
 		if errors.As(err, &exitError) && exitError.ExitCode() >= 0 {
 			return exitError.ExitCode()
 		}
-		fmt.Fprintf(os.Stderr, "gh-as: %v\n", err)
+		fmt.Fprintf(os.Stderr, "ghas: %v\n", err)
 		return 1
 	}
 

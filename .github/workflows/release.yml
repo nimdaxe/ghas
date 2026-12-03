@@ -30,10 +30,10 @@ jobs:
           CGO_ENABLED: '0'
         run: |
           mkdir -p dist
-          GOOS=windows GOARCH=amd64 go build -trimpath -o dist/gh-as.exe ./cmd/gh-as
-          GOOS=linux GOARCH=amd64 go build -trimpath -o dist/gh-as-linux-amd64 ./cmd/gh-as
-          GOOS=darwin GOARCH=arm64 go build -trimpath -o dist/gh-as-darwin-arm64 ./cmd/gh-as
-          GOOS=darwin GOARCH=amd64 go build -trimpath -o dist/gh-as-darwin-amd64 ./cmd/gh-as
+          GOOS=windows GOARCH=amd64 go build -trimpath -o dist/ghas.exe ./cmd/ghas
+          GOOS=linux GOARCH=amd64 go build -trimpath -o dist/ghas-linux-amd64 ./cmd/ghas
+          GOOS=darwin GOARCH=arm64 go build -trimpath -o dist/ghas-darwin-arm64 ./cmd/ghas
+          GOOS=darwin GOARCH=amd64 go build -trimpath -o dist/ghas-darwin-amd64 ./cmd/ghas
 
       - name: Publish GitHub release
         env:
@@ -44,4 +44,4 @@ jobs:
             exit 0
           fi
           gh release create --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes --latest -- \
-            "$GITHUB_REF_NAME" dist/gh-as.exe dist/gh-as-linux-amd64 dist/gh-as-darwin-arm64 dist/gh-as-darwin-amd64
+            "$GITHUB_REF_NAME" dist/ghas.exe dist/ghas-linux-amd64 dist/ghas-darwin-arm64 dist/ghas-darwin-amd64
