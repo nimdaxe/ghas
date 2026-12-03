@@ -1,0 +1,4 @@
+name: gh-as
+version: 1.0.0
+description: Run GitHub CLI commands as the account selected by the user.
+author: nimdaxe
