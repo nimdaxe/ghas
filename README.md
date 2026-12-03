@@ -16,7 +16,7 @@ The same command works in Command Prompt, PowerShell, Bash, and Zsh on Windows, 
 
 These commands download the binary for your OS and architecture from the [latest GitHub release](https://github.com/nimdaxe/ghas/releases/latest). GitHub CLI (`gh`) is required to run it. The download links require a release that includes the renamed `ghas` binaries.
 
-### Windows (PowerShell)
+### 🪟 Windows (PowerShell)
 
 ```powershell
 $bin = Join-Path $env:LOCALAPPDATA 'Microsoft\WindowsApps'; Invoke-WebRequest -UseBasicParsing 'https://github.com/nimdaxe/ghas/releases/latest/download/ghas.exe' -OutFile (Join-Path $bin 'ghas.exe')
@@ -24,7 +24,7 @@ $bin = Join-Path $env:LOCALAPPDATA 'Microsoft\WindowsApps'; Invoke-WebRequest -U
 
 The command installs to your user WindowsApps directory. It must be on your `PATH` to call `ghas` from PowerShell or Command Prompt.
 
-### Linux x64 (Bash or Zsh)
+### 🐧 Linux x64 (Bash or Zsh)
 
 ```bash
 (test "$(uname -m)" = x86_64 || { printf 'ghas for Linux requires x86-64.\n' >&2; exit 1; }; tmp=$(mktemp) && curl -fsSL https://github.com/nimdaxe/ghas/releases/latest/download/ghas-linux-amd64 -o "$tmp" && install -Dm755 "$tmp" "$HOME/.local/bin/ghas" && rm -f "$tmp")
@@ -32,7 +32,7 @@ The command installs to your user WindowsApps directory. It must be on your `PAT
 
 Make sure `$HOME/.local/bin` is on your `PATH`, then run `ghas --help` to verify the installation.
 
-### macOS (Apple Silicon or Intel)
+### 🍏 macOS (Apple Silicon or Intel)
 
 ```bash
 (case "$(uname -m)" in arm64) arch=arm64 ;; x86_64) arch=amd64 ;; *) printf 'Unsupported macOS architecture\n' >&2; exit 1 ;; esac; mkdir -p "$HOME/.local/bin" && tmp=$(mktemp) && curl -fsSL "https://github.com/nimdaxe/ghas/releases/latest/download/ghas-darwin-$arch" -o "$tmp" && install -m 755 "$tmp" "$HOME/.local/bin/ghas" && rm -f "$tmp")
