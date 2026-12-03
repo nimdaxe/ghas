@@ -8,7 +8,7 @@ import (
 	"strings"
 )
 
-const version = "v1.0.0"
+const version = "v1.1.0"
 
 func main() {
 	os.Exit(run(os.Args[1:]))

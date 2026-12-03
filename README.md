@@ -1,12 +1,14 @@
 # ghas
 
-## About
+Runs [GitHub CLI](https://cli.github.com/) command (a.k.a. `gh`) as the specified GitHub user.
 
-![For both Alice and Bob, one ghas command replaces two gh commands: gh auth switch --user followed by gh pr list.](docs/images/ghas-account-selection.png)
+## About
 
 If you use multiple GitHub.com accounts, you may need to run one `gh` command with your work account and the next with your personal account. By default, GitHub CLI uses the active account, so alternating between accounts means switching it before each command that uses a different login.
 
 `ghas` is a wrapper around GitHub CLI that lets you specify the account for each command. For example, run `ghas Alice pr list` for one account and `ghas Bob pr list` for another. The wrapper passes the selected account's saved token to the child `gh` process through `GH_TOKEN`, leaving the active account unchanged.
+
+![For both Alice and Bob, one ghas command replaces two gh commands: gh auth switch --user followed by gh pr list.](docs/images/ghas-account-selection.png)
 
 The same command works in Command Prompt, PowerShell, Bash, and Zsh on Windows, Linux, and macOS. Install GitHub CLI and make sure `gh` is on your `PATH`.
 
