@@ -1,0 +1,47 @@
+name: Release
+
+'on':
+  push:
+    tags:
+      - '**'
+
+jobs:
+  release:
+    if: github.event.created && !github.event.deleted
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: go.mod
+          cache: false
+
+      - name: Verify the Go package
+        run: go test ./...
+
+      - name: Build release binaries
+        env:
+          CGO_ENABLED: '0'
+        run: |
+          mkdir -p dist
+          GOOS=windows GOARCH=amd64 go build -trimpath -o dist/gh-as.exe ./cmd/gh-as
+          GOOS=linux GOARCH=amd64 go build -trimpath -o dist/gh-as-linux-amd64 ./cmd/gh-as
+          GOOS=darwin GOARCH=arm64 go build -trimpath -o dist/gh-as-darwin-arm64 ./cmd/gh-as
+          GOOS=darwin GOARCH=amd64 go build -trimpath -o dist/gh-as-darwin-amd64 ./cmd/gh-as
+
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view --repo "$GITHUB_REPOSITORY" -- "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            echo "Release already exists for $GITHUB_REF_NAME"
+            exit 0
+          fi
+          gh release create --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes --latest -- \
+            "$GITHUB_REF_NAME" dist/gh-as.exe dist/gh-as-linux-amd64 dist/gh-as-darwin-arm64 dist/gh-as-darwin-amd64
