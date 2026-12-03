@@ -8,12 +8,15 @@ import (
 	"strings"
 )
 
+const version = "v1.0.0"
+
 func main() {
 	os.Exit(run(os.Args[1:]))
 }
 
 func run(args []string) int {
 	if len(args) == 1 && (args[0] == "--help" || args[0] == "-h") {
+		fmt.Println("gh-as", version)
 		fmt.Println("Usage: gh-as <github-login> <gh-command> [arguments]")
 		return 0
 	}
